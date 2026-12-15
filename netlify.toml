@@ -1,0 +1,67 @@
+# Netlify hosting for Cyclebook.
+#
+# Two things about this file are load-bearing rather than routine.
+#
+# The functions directory is `netlify/functions`, NOT the default `functions`, because this repository
+# already owns `functions/` for the Qoder Sites Edge Function. `functions/index.ts` there imports
+# `_qoder/backend.mjs`, a module the other platform injects at packaging time, so pointing Netlify at
+# that directory would build an entry that cannot resolve its own imports. The application logic is
+# shared (`netlify/functions/cyclebook-api.mjs` imports `functions/routes.mjs`); only the entry is
+# host-specific.
+#
+# There are no secrets here, and none belong here: `netlify.toml` is committed, and its
+# `[build.environment]` table is not even visible to functions. The connection string is a site
+# environment variable named `NETLIFY_DB_URL`, entered by the operator in Netlify's UI, and it is what
+# `netlify/functions/cyclebook-api.mjs` reads to choose between the two storage layers: `netlify/sql-db.mjs`
+# when it is set, `netlify/blob-db.mjs` — Netlify Blobs, no credential, included on every plan — when it is
+# not. So a deployment with no Postgres still answers with data the next request can read back, and the
+# health payload's `backend` names which layer is serving. Netlify's own managed provisioning needs a
+# Credit-based plan, which this account does not have, so the schema is applied with `npm run db:apply`
+# against whatever Postgres the variable names.
+
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+[build.environment]
+  # Matches package.json engines (^22.13.0 || >=24), which scripts/check-node.mjs enforces on preinstall.
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  # esbuild is what lets the entry import ../../functions/routes.mjs: the trace bundler only follows
+  # files it considers part of the function, and the shared application deliberately lives outside it.
+  node_bundler = "esbuild"
+
+# A service worker that is even slightly stale keeps serving the previous bundle to every rider who has
+# already visited, so this one file must not sit in a cache. The hashed files under /assets are its
+# opposite — they can never be renamed without changing the HTML that references them.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The router in `src/app.tsx` keeps its routes in the fragment, so deep links already work without any
+# rewrite; this is the fallback for a path typed or pasted without the `#/`. The API prefix is excluded
+# on purpose: a function request that misses should answer 404, not serve an HTML shell that a client
+# would then try to parse as JSON.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  except = ["/functions/v1/app/*"]
+
+[dev]
+  command = "npm run dev"
+  targetPort = 5173
+  framework = "#vite"

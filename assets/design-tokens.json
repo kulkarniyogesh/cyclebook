@@ -1,0 +1,160 @@
+{
+  "brand": "Cyclebook",
+  "meta": {
+    "runtimeSource": "src/globals.css",
+    "nudgeContract": ["--site-bg", "--site-fg", "--site-accent", "--site-on-accent", "--site-surface", "--site-muted", "--site-border", "--site-font", "--site-radius", "--site-space", "--site-type", "--site-motion"],
+    "note": "Export of the implemented system for slides, mockups and external tooling. The app does NOT import assets/design-tokens.css; it reads --site-* and --cb-* declared once in src/globals.css, which Nudge overrides at runtime. Values here are the shipped light-theme defaults and the shipped dark overrides.",
+    "measured": "Contrast ratios recorded in docs/brand-guidelines.md, computed from these hexes.",
+    "updated": "2026-12-13"
+  },
+  "primitive": {
+    "color": {
+      "ink": { "base": { "$value": "#12171A", "$type": "color" } },
+      "ink-night": { "base": { "$value": "#0D1113", "$type": "color" } },
+      "ink-night-surface": { "base": { "$value": "#161C20", "$type": "color" } },
+      "ink-night-fg": { "base": { "$value": "#E8EDE9", "$type": "color" } },
+      "lime": { "base": { "$value": "#CBF546", "$type": "color" } },
+      "lime-ring": { "base": { "$value": "#6C8F1A", "$type": "color" } },
+      "paper": { "base": { "$value": "#EEF1EC", "$type": "color" } },
+      "surface": { "base": { "$value": "#FFFFFF", "$type": "color" } },
+      "stone": { "base": { "$value": "#E4E9E2", "$type": "color" } },
+      "hairline": { "base": { "$value": "#D3DACF", "$type": "color" } },
+      "hairline-strong": { "base": { "$value": "#C3CCBE", "$type": "color" } },
+      "hairline-night": { "base": { "$value": "#293238", "$type": "color" } },
+      "secondary-text": { "base": { "$value": "#5B6771", "$type": "color" } },
+      "secondary-text-night": { "base": { "$value": "#94A2AC", "$type": "color" } },
+      "route": { "base": { "$value": "#1668D6", "$type": "color" }, "night": { "$value": "#5AA9FF", "$type": "color" } },
+      "live": { "base": { "$value": "#FF5A1F", "$type": "color" }, "night": { "$value": "#FF7A45", "$type": "color" } },
+      "live-ink": { "base": { "$value": "#B8390A", "$type": "color" }, "night": { "$value": "#FF9B6F", "$type": "color" } },
+      "safe": { "base": { "$value": "#0F7A47", "$type": "color" }, "night": { "$value": "#4ADE80", "$type": "color" } },
+      "warn": { "base": { "$value": "#8A5A00", "$type": "color" }, "night": { "$value": "#F5C451", "$type": "color" } },
+      "panel-ink": { "base": { "$value": "#12171A", "$type": "color" }, "night": { "$value": "#10181C", "$type": "color" } },
+      "panel-ink-far": { "base": { "$value": "#1A2226", "$type": "color" }, "night": { "$value": "#17232B", "$type": "color" } },
+      "chalk": { "base": { "$value": "#C8D3D6", "$type": "color" }, "night": { "$value": "#C8D3D6", "$type": "color" } },
+      "danger": { "base": { "$value": "#B0281F", "$type": "color" }, "night": { "$value": "#FF6B60", "$type": "color" } },
+      "sport-cycling": { "base": { "$value": "#1668D6", "$type": "color" }, "night": { "$value": "#5AA9FF", "$type": "color" } },
+      "sport-running": { "base": { "$value": "#7A3FF2", "$type": "color" }, "night": { "$value": "#A97BFF", "$type": "color" } },
+      "sport-other": { "base": { "$value": "#0F7B7B", "$type": "color" }, "night": { "$value": "#4FD1C5", "$type": "color" } }
+    },
+    "font": {
+      "display": { "$value": "Space Grotesk", "$type": "fontFamily", "$description": "Self-hosted variable 300-700, SIL OFL 1.1, public/fonts/" },
+      "text": { "$value": "Space Grotesk", "$type": "fontFamily" },
+      "numeric": { "$value": "ui-monospace", "$type": "fontFamily", "$description": "System stack only; Cyclebook ships no mono face" }
+    },
+    "size": {
+      "display": { "$value": "1.75rem", "$type": "dimension" },
+      "label": { "$value": "0.6875rem", "$type": "dimension" },
+      "body": { "$value": "1rem", "$type": "dimension" }
+    },
+    "duration": {
+      "base": { "$value": "150ms", "$type": "duration" },
+      "meter": { "$value": "320ms", "$type": "duration" },
+      "pulse": { "$value": "1800ms", "$type": "duration" },
+      "shimmer": { "$value": "1400ms", "$type": "duration" },
+      "tape": { "$value": "2600ms", "$type": "duration", "$description": "cb-tape: the diagonal stripes inside a level-meter fill" },
+      "breathe": { "$value": "3200ms", "$type": "duration", "$description": "cb-breathe: the on-air glyph in a hero eyebrow" },
+      "page-block": { "$value": "520ms", "$type": "duration", "$description": "lib/motion.ts mountPageReveal: one block of a page assembling, 55ms apart" },
+      "count-up": { "$value": "1100ms", "$type": "duration", "$description": "lib/motion.ts useCountUp: 450ms + 12ms per point, capped here" },
+      "bar-rise": { "$value": "900ms", "$type": "duration", "$description": "lib/motion.ts useBarRise: 850ms across, 900ms up a podium column" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "ground": { "$value": "{primitive.color.paper.base}", "$type": "color", "$description": "--site-bg" },
+      "ink": { "$value": "{primitive.color.ink.base}", "$type": "color", "$description": "--site-fg" },
+      "panel": { "$value": "{primitive.color.surface.base}", "$type": "color", "$description": "--site-surface" },
+      "action": { "$value": "{primitive.color.lime.base}", "$type": "color", "$description": "--site-accent: primary fills and the current-nav flag; never small text on paper (1.10:1)" },
+      "on-action": { "$value": "{primitive.color.ink.base}", "$type": "color", "$description": "--site-on-accent: 14.35:1 on lime" },
+      "secondary-text": { "$value": "{primitive.color.secondary-text.base}", "$type": "color", "$description": "--site-muted: 5.09:1 on ground" },
+      "hairline": { "$value": "{primitive.color.hairline.base}", "$type": "color", "$description": "--site-border" },
+      "focus-ring": { "$value": "{primitive.color.lime-ring.base}", "$type": "color", "$description": "--ring: 3.30:1, meets the 3:1 non-text minimum only" },
+      "route": { "$value": "{primitive.color.route.base}", "$type": "color", "$description": "--cb-route: route lines, never status" },
+      "live": { "$value": "{primitive.color.live.base}", "$type": "color", "$description": "--cb-live: reserved for a rider moving right now; 2.74:1 on ground, so decorative" },
+      "live-text": { "$value": "{primitive.color.live-ink.base}", "$type": "color", "$description": "--cb-live-ink: readable text inside a live chip" },
+      "confirmed": { "$value": "{primitive.color.safe.base}", "$type": "color", "$description": "--cb-safe" },
+      "advisory": { "$value": "{primitive.color.warn.base}", "$type": "color", "$description": "--cb-warn: advisory banner type and its 3px rail; 5.20:1 on paper" },
+      "start-line": { "$value": "{primitive.color.panel-ink.base}", "$type": "color", "$description": "--cb-ink: hero band, podium column and bottom-bar ground; white type on it is 18.05:1" },
+      "start-line-far": { "$value": "{primitive.color.panel-ink-far.base}", "$type": "color", "$description": "--cb-ink-2: the far end of that gradient, and the active nav cell" },
+      "chalk": { "$value": "{primitive.color.chalk.base}", "$type": "color", "$description": "--cb-chalk: secondary type on ink only (11.82:1); --site-muted is 3.12:1 there and banned" },
+      "refused": { "$value": "{primitive.color.danger.base}", "$type": "color", "$description": "--cb-danger / --destructive" },
+      "sport-cycling": { "$value": "{primitive.color.sport-cycling.base}", "$type": "color" },
+      "sport-running": { "$value": "{primitive.color.sport-running.base}", "$type": "color" },
+      "sport-other": { "$value": "{primitive.color.sport-other.base}", "$type": "color" },
+      "scrim": { "$value": "rgba(9, 12, 14, 0.58)", "$type": "color", "$description": "--cb-scrim" }
+    },
+    "colorNight": {
+      "ground": { "$value": "{primitive.color.ink-night.base}", "$type": "color" },
+      "ink": { "$value": "{primitive.color.ink-night-fg.base}", "$type": "color" },
+      "panel": { "$value": "{primitive.color.ink-night-surface.base}", "$type": "color" },
+      "on-action": { "$value": "{primitive.color.ink-night.base}", "$type": "color" },
+      "secondary-text": { "$value": "{primitive.color.secondary-text-night.base}", "$type": "color" },
+      "hairline": { "$value": "{primitive.color.hairline-night.base}", "$type": "color" },
+      "route": { "$value": "{primitive.color.route.night}", "$type": "color" },
+      "live": { "$value": "{primitive.color.live.night}", "$type": "color" },
+      "live-text": { "$value": "{primitive.color.live-ink.night}", "$type": "color" },
+      "confirmed": { "$value": "{primitive.color.safe.night}", "$type": "color" },
+      "advisory": { "$value": "{primitive.color.warn.night}", "$type": "color" },
+      "refused": { "$value": "{primitive.color.danger.night}", "$type": "color" },
+      "start-line": { "$value": "{primitive.color.panel-ink.night}", "$type": "color", "$description": "--cb-ink at night: a panel has to read as raised, not as a hole" },
+      "start-line-far": { "$value": "{primitive.color.panel-ink-far.night}", "$type": "color" },
+      "chalk": { "$value": "{primitive.color.chalk.night}", "$type": "color" }
+    },
+    "font": {
+      "heading": { "$value": "{primitive.font.display}", "$type": "fontFamily" },
+      "body": { "$value": "{primitive.font.text}", "$type": "fontFamily" },
+      "numeric": { "$value": "{primitive.font.numeric}", "$type": "fontFamily" }
+    }
+  },
+  "component": {
+    "control": {
+      "min-hit": { "$value": "44px", "$type": "dimension", "$description": ".cb-hit, always inline-flex" },
+      "radius": { "$value": "8px", "$type": "dimension", "$description": "--site-radius" },
+      "transition": { "$value": "{primitive.duration.base}", "$type": "duration" },
+      "bg": { "$value": "{semantic.color.action}", "$type": "color" },
+      "fg": { "$value": "{semantic.color.on-action}", "$type": "color" }
+    },
+    "card": {
+      "bg": { "$value": "{semantic.color.panel}", "$type": "color" },
+      "border": { "$value": "{semantic.color.hairline}", "$type": "color" },
+      "shadow-rest": { "$value": "0 1px 2px rgba(9, 12, 14, 0.06), 0 1px 1px rgba(9, 12, 14, 0.04)", "$type": "shadow" },
+      "shadow-raised": { "$value": "0 4px 14px rgba(9, 12, 14, 0.1), 0 1px 3px rgba(9, 12, 14, 0.06)", "$type": "shadow" },
+      "shadow-overlay": { "$value": "0 12px 34px rgba(9, 12, 14, 0.18)", "$type": "shadow" }
+    },
+    "chip": {
+      "gap": { "$value": "6px", "$type": "dimension" },
+      "pad-block": { "$value": "3px", "$type": "dimension" },
+      "pad-inline": { "$value": "9px", "$type": "dimension" },
+      "font-size": { "$value": "0.75rem", "$type": "dimension" },
+      "line-height": { "$value": "1.4", "$type": "number" }
+    },
+    "type": {
+      "heading-tracking": { "$value": "-0.02em", "$type": "dimension" },
+      "display-tracking": { "$value": "-0.035em", "$type": "dimension" },
+      "display-line-height": { "$value": "1.05", "$type": "number" },
+      "display-weight": { "$value": "700", "$type": "number" },
+      "label-tracking": { "$value": "0.1em", "$type": "dimension" },
+      "label-weight": { "$value": "600", "$type": "number" },
+      "numeric-tracking": { "$value": "-0.01em", "$type": "dimension" }
+    },
+    "motion": {
+      "meter": { "$value": "{primitive.duration.meter}", "$type": "duration" },
+      "pulse": { "$value": "{primitive.duration.pulse}", "$type": "duration" },
+      "shimmer": { "$value": "{primitive.duration.shimmer}", "$type": "duration" },
+      "scale-var": { "$value": "var(--site-motion)", "$type": "other" }
+    },
+    "scale": {
+      "space": { "$value": "1", "$type": "number", "$description": "--site-space multiplier" },
+      "type": { "$value": "1", "$type": "number", "$description": "--site-type multiplier" },
+      "motion": { "$value": "1", "$type": "number", "$description": "--site-motion multiplier" }
+    },
+    "chrome": {
+      "nav-height": { "$value": "64px", "$type": "dimension", "$description": "--cb-nav-height" },
+      "rail-width": { "$value": "3px", "$type": "dimension", "$description": ".cb-rail uses --cb-sport-* or --cb-live" }
+    },
+    "cadence": {
+      "report": { "$value": "20s", "$type": "other", "$description": "client position POST target" },
+      "report-min-gap": { "$value": "12s", "$type": "other", "$description": "server minimum between reports" },
+      "stale": { "$value": "server window", "$type": "other", "$description": "past it a rider renders grey and labelled, not removed" }
+    }
+  }
+}

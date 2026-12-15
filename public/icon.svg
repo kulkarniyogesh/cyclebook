@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Cyclebook">
+  <rect width="512" height="512" rx="116" fill="#12171a"/>
+  <g fill="none" stroke="#cbf546" stroke-linecap="round">
+    <circle cx="256" cy="268" r="126" stroke-width="28"/>
+    <path d="M256 268V142M256 268l109 63M256 268l-109 63" stroke-width="16"/>
+  </g>
+  <circle cx="256" cy="268" r="34" fill="#cbf546"/>
+  <circle cx="256" cy="142" r="44" fill="#ff5a1f"/>
+  <circle cx="256" cy="142" r="16" fill="#12171a"/>
+</svg>

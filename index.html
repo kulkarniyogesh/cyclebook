@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#eef1ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12171a" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Cyclebook is where a club posts a ride, everyone RSVPs, and the people coming can follow each other's live position on the way to the meeting point."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cyclebook" />
+    <meta property="og:url" content="https://cyclebook-eizu28zl6ur.qoder.website/" />
+    <meta property="og:title" content="Cyclebook — rides, clubs and live positions" />
+    <meta
+      property="og:description"
+      content="Find or post a group ride, RSVP, share the meeting point and follow your club while you are out. Points and boards for turning up."
+    />
+    <meta name="twitter:card" content="summary" />
+    <!-- Absolute URLs: a share preview is fetched by a crawler that has no
+         context in which a root-relative path means anything. Until a dedicated
+         share card exists the app mark stands in, so the square card matches it. -->
+    <meta
+      property="og:image"
+      content="https://cyclebook-eizu28zl6ur.qoder.website/icons/icon-512.png"
+    />
+    <meta
+      name="twitter:image"
+      content="https://cyclebook-eizu28zl6ur.qoder.website/icons/icon-512.png"
+    />
+    <meta name="apple-mobile-web-app-title" content="Cyclebook" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>Cyclebook — rides, clubs and live positions</title>
+    <style>
+      /* Painted before the bundle's stylesheet arrives, so a cold open on a
+         phone never flashes white while the rider is looking for the ride. */
+      html {
+        background: #eef1ec;
+      }
+      @media (prefers-color-scheme: dark) {
+        html {
+          background: #0d1113;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Cyclebook needs JavaScript to show live positions. The event link in your club chat still lists the meeting point and time.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

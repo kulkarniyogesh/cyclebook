@@ -1,0 +1,1576 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../vendor/shadcn-tailwind-4.13.0.css";
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-gutter-stable {
+  scrollbar-gutter: stable;
+}
+
+/* ---------------------------------------------------------------------------
+   Cyclebook · "Hi-vis wayfinding"
+   A daytime-legible, road-sign-derived interface. Concrete-pale ground, deep
+   ink type, hi-vis lime reserved for the primary action (dark ink on top, the
+   way a real hi-vis vest pairs with a printed name), safety orange reserved
+   exclusively for "live right now", and route blue for paths, links and map
+   lines. Every measurement renders in tabular monospace so distances, paces
+   and ranks read like a bike computer rather than body copy.
+   --------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+A720-A7FF;
+}
+
+:root {
+  --background: #eef1ec;
+  --foreground: #12171a;
+  --card: #ffffff;
+  --card-foreground: #12171a;
+  --popover: #ffffff;
+  --popover-foreground: #12171a;
+  --primary: #cbf546;
+  --primary-foreground: #12171a;
+  --secondary: #ffffff;
+  --secondary-foreground: #12171a;
+  --muted: #e4e9e2;
+  --muted-foreground: #5b6771;
+  --accent: #e4e9e2;
+  --accent-foreground: #12171a;
+  --destructive: #b0281f;
+  --border: #d3dacf;
+  --input: #c3ccbe;
+  --ring: #6c8f1a;
+  --chart-1: #1668d6;
+  --chart-2: #cbf546;
+  --chart-3: #7a3ff2;
+  --chart-4: #b8390a;
+  --chart-5: #0f7a47;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #12171a;
+  --sidebar-primary: #12171a;
+  --sidebar-primary-foreground: #cbf546;
+  --sidebar-accent: #e4e9e2;
+  --sidebar-accent-foreground: #12171a;
+  --sidebar-border: #d3dacf;
+  --sidebar-ring: #6c8f1a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--site-font);
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono",
+    "Roboto Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+/* Project styles own the design settings. The workbench temporarily overrides
+   these root variables; business styles below consume them rather than
+   hardcoding colour, scale, radius, spacing or duration. */
+:root {
+  --site-bg: #eef1ec;
+  --site-fg: #12171a;
+  --site-accent: #cbf546;
+  --site-on-accent: #12171a;
+  --site-surface: #ffffff;
+  --site-muted: #5b6771;
+  --site-border: #d3dacf;
+  --site-font: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --site-radius: 8px;
+  --site-space: 1;
+  --site-type: 1;
+  --site-motion: 1;
+
+  /* Semantic extensions — each owns one meaning and is not interchangeable. */
+  --cb-route: #1668d6;
+  --cb-live: #ff5a1f;
+  --cb-live-ink: #b8390a;
+  --cb-safe: #0f7a47;
+  --cb-warn: #8a5a00;
+  --cb-danger: #b0281f;
+  --cb-sport-cycling: #1668d6;
+  --cb-sport-running: #7a3ff2;
+  --cb-sport-other: #0f7b7b;
+  --cb-scrim: rgba(9, 12, 14, 0.58);
+  --cb-elev-1: 0 1px 2px rgba(9, 12, 14, 0.06), 0 1px 1px rgba(9, 12, 14, 0.04);
+  --cb-elev-2: 0 4px 14px rgba(9, 12, 14, 0.1), 0 1px 3px rgba(9, 12, 14, 0.06);
+  --cb-elev-3: 0 12px 34px rgba(9, 12, 14, 0.18);
+  --cb-nav-height: 64px;
+
+  /* Ink panel — the start-line surface. Reserved for the hero band, the mobile bar and
+     the numbers a card sits behind; body copy never goes on it. Ratios are measured:
+     white on ink 18.05:1, chalk on ink 11.82:1, lime on ink 14.35:1, live orange on ink
+     5.79:1, so every one of those is text-safe at small sizes, not just decorative. */
+  --cb-ink: #12171a;
+  --cb-ink-2: #1a2226;
+  --cb-chalk: #c8d3d6;
+  --cb-ghost: rgba(18, 23, 26, 0.055);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --site-bg: #0d1113;
+    --site-fg: #e8ede9;
+    --site-accent: #cbf546;
+    --site-on-accent: #0d1113;
+    --site-surface: #161c20;
+    --site-muted: #94a2ac;
+    --site-border: #293238;
+    --cb-route: #5aa9ff;
+    --cb-live: #ff7a45;
+    --cb-live-ink: #ff9b6f;
+    --cb-safe: #4ade80;
+    --cb-warn: #f5c451;
+    --cb-danger: #ff6b60;
+    --cb-sport-cycling: #5aa9ff;
+    --cb-sport-running: #a97bff;
+    --cb-sport-other: #4fd1c5;
+    --cb-scrim: rgba(0, 0, 0, 0.66);
+    --cb-elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --cb-elev-2: 0 4px 16px rgba(0, 0, 0, 0.55);
+    --cb-elev-3: 0 12px 34px rgba(0, 0, 0, 0.6);
+
+    /* On the dark ground a panel has to read as raised rather than as a hole, so the
+       ink pair moves above the page colour instead of reusing the light-theme value. */
+    --cb-ink: #10181c;
+    --cb-ink-2: #17232b;
+    --cb-ghost: rgba(232, 237, 233, 0.07);
+
+    --background: var(--site-bg);
+    --foreground: var(--site-fg);
+    --card: var(--site-surface);
+    --card-foreground: var(--site-fg);
+    --popover: var(--site-surface);
+    --popover-foreground: var(--site-fg);
+    --primary: var(--site-accent);
+    --primary-foreground: var(--site-on-accent);
+    --secondary: var(--site-surface);
+    --secondary-foreground: var(--site-fg);
+    --muted: #1d2529;
+    --muted-foreground: var(--site-muted);
+    --accent: #1d2529;
+    --accent-foreground: var(--site-fg);
+    --destructive: var(--cb-danger);
+    --border: var(--site-border);
+    --input: #384349;
+    --ring: #b7e04a;
+    --chart-1: var(--cb-route);
+    --chart-2: var(--site-accent);
+    --chart-3: #a97bff;
+    --chart-4: var(--cb-live);
+    --chart-5: var(--cb-safe);
+    --sidebar: #12181b;
+    --sidebar-foreground: var(--site-fg);
+    --sidebar-primary: var(--site-accent);
+    --sidebar-primary-foreground: #0d1113;
+    --sidebar-accent: #1d2529;
+    --sidebar-accent-foreground: var(--site-fg);
+    --sidebar-border: var(--site-border);
+    --sidebar-ring: #b7e04a;
+  }
+}
+
+:root {
+  --background: var(--site-bg);
+  --foreground: var(--site-fg);
+  --card: var(--site-surface);
+  --card-foreground: var(--site-fg);
+  --popover: var(--site-surface);
+  --popover-foreground: var(--site-fg);
+  --primary: var(--site-accent);
+  --primary-foreground: var(--site-on-accent);
+  --secondary: var(--site-surface);
+  --secondary-foreground: var(--site-fg);
+  --muted: color-mix(in oklab, var(--site-bg) 88%, var(--site-fg));
+  --muted-foreground: var(--site-muted);
+  --accent: color-mix(in oklab, var(--site-bg) 88%, var(--site-fg));
+  --accent-foreground: var(--site-fg);
+  --border: var(--site-border);
+  --input: color-mix(in oklab, var(--site-border) 70%, var(--site-fg));
+  --radius: var(--site-radius);
+}
+
+@theme inline {
+  --spacing: calc(0.25rem * var(--site-space));
+  --text-xs: calc(0.75rem * var(--site-type));
+  --text-sm: calc(0.875rem * var(--site-type));
+  --text-base: calc(1rem * var(--site-type));
+  --text-lg: calc(1.125rem * var(--site-type));
+  --text-xl: calc(1.25rem * var(--site-type));
+  --text-2xl: calc(1.5rem * var(--site-type));
+  --text-3xl: calc(1.875rem * var(--site-type));
+  --text-4xl: calc(2.25rem * var(--site-type));
+  --text-5xl: calc(3rem * var(--site-type));
+  --text-6xl: calc(3.75rem * var(--site-type));
+  --text-7xl: calc(4.5rem * var(--site-type));
+  --text-8xl: calc(6rem * var(--site-type));
+  --text-9xl: calc(8rem * var(--site-type));
+  --default-transition-duration: calc(150ms * var(--site-motion));
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Android status bar and iOS notch sit on top of the app frame. */
+    color-scheme: light dark;
+  }
+
+  body {
+    background: var(--site-bg);
+    color: var(--site-fg);
+    font-family: var(--site-font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+
+  /*
+   * The ground is tarmac, not paper. Two paint layers, both static: a short route-blue
+   * wash under the header so the top of a page feels like open road rather than a flat
+   * sheet, and a hairline of 115° course marks at 5.5% across the whole viewport. The
+   * stripes are `fixed` so scrolling cannot strobe them, and nothing here is text or a
+   * control surface — cards and panels stay on `--site-surface`, so measured body
+   * contrast is unchanged.
+   */
+  body {
+    background-color: var(--site-bg);
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--cb-route) 9%, transparent) 0,
+        transparent 220px
+      ),
+      repeating-linear-gradient(
+        115deg,
+        var(--cb-ghost) 0 1px,
+        transparent 1px 11px
+      );
+    background-attachment: scroll, fixed;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* The router moves focus to the page heading after every navigation so a
+     screen reader announces the new page. That focus is programmatic and the
+     heading is not a control, so it must not paint a ring around the title. */
+  [data-page-heading]:focus,
+  [data-page-heading]:focus-visible {
+    outline: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    transition-duration: calc(150ms * var(--site-motion));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button,
+    a {
+      transition-duration: 0ms;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* --- Type roles ------------------------------------------------------- */
+
+  /* Micro label: the road-sign caption. Only ever carries a category name. */
+  .cb-label {
+    font-size: calc(0.6875rem * var(--site-type));
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--site-muted);
+    line-height: 1.2;
+  }
+
+  /* Every measurement, count, coordinate and rank uses tabular monospace. */
+  .cb-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .cb-display {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    font-size: calc(1.75rem * var(--site-type));
+  }
+
+  /* --- Surfaces --------------------------------------------------------- */
+
+  .cb-card {
+    background: var(--site-surface);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--site-radius) * 1.5);
+    box-shadow: var(--cb-elev-1);
+  }
+
+  .cb-card-hover {
+    transition: box-shadow calc(150ms * var(--site-motion)) ease,
+      transform calc(150ms * var(--site-motion)) ease,
+      border-color calc(150ms * var(--site-motion)) ease;
+  }
+
+  .cb-card-hover:hover {
+    box-shadow: var(--cb-elev-2);
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--site-border) 40%, var(--site-fg));
+  }
+
+  /* A card is a link here, so it answers the press the way a button does. */
+  .cb-card-hover:active {
+    transform: translateY(0) scale(0.994);
+    box-shadow: var(--cb-elev-1);
+  }
+
+  @media (hover: none) {
+    .cb-card-hover:hover {
+      box-shadow: var(--cb-elev-1);
+      border-color: var(--border);
+      transform: none;
+    }
+  }
+
+  /* Route strip: the list card. A 4px rail encodes sport, never decoration. */
+  .cb-strip {
+    position: relative;
+    overflow: hidden;
+    padding-inline-start: calc(16px * var(--site-space));
+  }
+
+  .cb-strip > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cb-strip::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 5px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--cb-rail, var(--site-border)) 45%, transparent) 0,
+      var(--cb-rail, var(--site-border)) 55%,
+      color-mix(in oklab, var(--cb-rail, var(--site-border)) 62%, var(--site-fg)) 100%
+    );
+  }
+
+  /*
+   * The race number behind a ride card: `data-bib` carries the distance, which is the one
+   * figure a rider scans for, so it is allowed to be huge, monospaced and nearly invisible
+   * (5.5% ink). Decorative by definition — `aria-hidden` is unnecessary because generated
+   * content is not announced, and every number it duplicates is already in the text.
+   */
+  .cb-strip[data-bib]::after {
+    content: attr(data-bib);
+    position: absolute;
+    inset-block-end: calc(-0.42em);
+    inset-inline-end: 4px;
+    z-index: 0;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: calc(3.6rem * var(--site-type));
+    line-height: 1;
+    letter-spacing: -0.07em;
+    color: var(--site-fg);
+    opacity: 0.055;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .cb-rail-cycling {
+    --cb-rail: var(--cb-sport-cycling);
+  }
+
+  .cb-rail-running {
+    --cb-rail: var(--cb-sport-running);
+  }
+
+  .cb-rail-other {
+    --cb-rail: var(--cb-sport-other);
+  }
+
+  .cb-rail-live {
+    --cb-rail: var(--cb-live);
+  }
+
+  /* --- Start line --------------------------------------------------------- */
+
+  /*
+   * The hero band. Ink ground, a route-blue lean at one corner, hi-vis course markings
+   * cut across the other, and a sweep of light that plays once when the page lands
+   * (the `[data-sweep]` element is animated by `lib/motion.ts`). Text is white or chalk on
+   * ink — 18.05:1 and 11.82:1 — so it holds AA at caption size.
+   */
+  .cb-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: calc(14px * var(--site-space));
+    padding: calc(18px * var(--site-space)) calc(18px * var(--site-space)) calc(20px * var(--site-space));
+    border-radius: calc(var(--site-radius) * 2);
+    border: 1px solid color-mix(in oklab, var(--cb-ink) 70%, var(--site-fg));
+    background: linear-gradient(
+      152deg,
+      var(--cb-ink) 0%,
+      var(--cb-ink-2) 55%,
+      color-mix(in oklab, var(--cb-route) 34%, var(--cb-ink-2)) 100%
+    );
+    color: #fff;
+    box-shadow: var(--cb-elev-2);
+  }
+
+  .cb-hero > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .cb-hero::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -30%;
+    inset-inline-end: -6%;
+    inline-size: 42%;
+    aspect-ratio: 1 / 1;
+    z-index: 0;
+    background: repeating-linear-gradient(
+      118deg,
+      color-mix(in oklab, var(--site-accent) 82%, transparent) 0 5px,
+      transparent 5px 17px
+    );
+    transform: skewX(-6deg);
+    opacity: 0.42;
+    pointer-events: none;
+  }
+
+  .cb-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(
+      120% 90% at 8% 0%,
+      color-mix(in oklab, #fff 12%, transparent) 0,
+      transparent 58%
+    );
+    pointer-events: none;
+  }
+
+  /* The light that plays across a hero once. Static colour is the fallback. */
+  .cb-hero-sweep {
+    position: absolute;
+    inset-block: -20%;
+    inset-inline-start: 0;
+    inline-size: 38%;
+    z-index: 1;
+    background: linear-gradient(
+      100deg,
+      transparent 0,
+      color-mix(in oklab, #fff 26%, transparent) 50%,
+      transparent 100%
+    );
+    opacity: 0;
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .cb-hero-title {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.03;
+    font-size: calc(1.9rem * var(--site-type));
+    color: #fff;
+  }
+
+  .cb-hero-sub {
+    color: var(--cb-chalk);
+    font-size: calc(0.875rem * var(--site-type));
+  }
+
+  /* Micro label on ink. Same road-sign caption as `.cb-label`, different ground. */
+  .cb-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6px * var(--site-space));
+    font-size: calc(0.6875rem * var(--site-type));
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--site-accent);
+  }
+
+  /* Headline measurements carried on ink: bike-computer numerals, white, oversized. */
+  .cb-hero-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    font-size: calc(1.6rem * var(--site-type));
+    color: #fff;
+  }
+
+  .cb-hero-num-unit {
+    font-size: 0.5em;
+    letter-spacing: 0.06em;
+    color: var(--cb-chalk);
+    margin-inline-start: 3px;
+  }
+
+  /* Divider between hero figures — a lane marking, not a hairline rule. */
+  .cb-hero-div {
+    inline-size: 1px;
+    block-size: 30px;
+    background: color-mix(in oklab, var(--site-accent) 40%, transparent);
+  }
+
+  /*
+   * Ink-side fixes for the shared parts. `.cb-chip` / `.cb-chip-quiet` and the meter track are built
+   * for a light card — #5b6771 measures 3.12:1 on ink and 2.21:1 on a hero chip ground, so it cannot
+   * be used here at all; on a hero they get a translucent-white ground and `--cb-chalk` type (11.82:1
+   * on ink, 8.38:1 on the chip ground). The variants
+   * come after the generic rule because a chip carries both classes and the later declaration wins;
+   * live orange on ink measures 5.79:1, so the live chip keeps its own hue instead of the chalk.
+   */
+  .cb-hero .cb-chip {
+    background: color-mix(in oklab, #fff 12%, transparent);
+    border-color: color-mix(in oklab, #fff 22%, transparent);
+    color: var(--cb-chalk);
+  }
+
+  .cb-hero .cb-chip-quiet {
+    background: color-mix(in oklab, #fff 7%, transparent);
+    border-color: color-mix(in oklab, #fff 18%, transparent);
+  }
+
+  .cb-hero .cb-chip-live {
+    background: color-mix(in oklab, var(--cb-live) 20%, transparent);
+    border-color: color-mix(in oklab, var(--cb-live) 55%, transparent);
+    color: var(--cb-live);
+  }
+
+  .cb-hero .cb-chip-accent {
+    background: var(--site-accent);
+    border-color: transparent;
+    color: var(--site-on-accent);
+  }
+
+  .cb-hero .cb-link {
+    color: #fff;
+    text-decoration-color: color-mix(in oklab, var(--site-accent) 85%, transparent);
+  }
+
+  .cb-hero .cb-meter {
+    background: color-mix(in oklab, #fff 18%, transparent);
+  }
+
+  /* The profile band is a race bib: a column of punched holes down its leading edge. */
+  .cb-hero-bib {
+    padding-inline-start: calc(34px * var(--site-space));
+    background: radial-gradient(
+        circle at 13px 13px,
+        color-mix(in oklab, var(--site-accent) 88%, transparent) 2.1px,
+        transparent 2.7px
+      )
+      left 0 top 0 / 26px 26px repeat-y,
+    linear-gradient(
+      152deg,
+      var(--cb-ink) 0%,
+      var(--cb-ink-2) 55%,
+      color-mix(in oklab, var(--cb-route) 34%, var(--cb-ink-2)) 100%
+    );
+  }
+
+  /* Chevron tape: the header's bottom edge, and any place that needs a road-marking rule. */
+  .cb-topbar::after {
+    content: "";
+    display: block;
+    block-size: 3px;
+    background: repeating-linear-gradient(
+      115deg,
+      color-mix(in oklab, var(--site-accent) 85%, transparent) 0 12px,
+      transparent 12px 26px
+    );
+    opacity: 0.55;
+  }
+
+  /* The brand tile tilts on hover — a small, physical answer, like a bike computer button. */
+  .cb-mark {
+    box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--cb-ink) 24%, transparent);
+    transition: transform calc(180ms * var(--site-motion)) cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .cb-hit:hover .cb-mark {
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  /* Press feedback that works on a phone with gloves and on a desktop with a mouse. */
+  .cb-cta {
+    position: relative;
+    overflow: hidden;
+    transition: transform calc(120ms * var(--site-motion)) ease,
+      box-shadow calc(150ms * var(--site-motion)) ease,
+      filter calc(150ms * var(--site-motion)) ease;
+  }
+
+  .cb-cta:hover {
+    box-shadow: var(--cb-elev-2);
+    filter: brightness(1.04);
+  }
+
+  .cb-cta:active {
+    transform: translateY(1px) scale(0.985);
+    box-shadow: none;
+  }
+
+  /* A lime tick ahead of a section title: two segments, so it reads as a marking. */
+  .cb-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(9px * var(--site-space));
+  }
+
+  .cb-heading::before {
+    content: "";
+    inline-size: 22px;
+    block-size: 4px;
+    border-radius: 2px;
+    flex: none;
+    background: linear-gradient(
+      90deg,
+      var(--site-accent) 0 10px,
+      color-mix(in oklab, var(--site-accent) 42%, transparent) 12px 22px
+    );
+  }
+
+  /* Numbered lanes on the sign-up pitch: a start list rather than a bullet list. */
+  .cb-pitch-lane {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(10px * var(--site-space));
+    border: 1px solid color-mix(in oklab, #fff 12%, transparent);
+    border-radius: calc(11px * var(--site-radius));
+    background: color-mix(in oklab, #fff 6%, transparent);
+    padding: calc(9px * var(--site-space)) calc(11px * var(--site-space));
+    font-size: 15px;
+    line-height: 1.35;
+    color: #fff;
+  }
+
+  .cb-pitch-num {
+    padding-top: 1px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--site-accent);
+  }
+
+  /* --- Podium ------------------------------------------------------------- */
+
+  /*
+   * Top three as a podium, not three identical cards: the column height is the ranking, so the
+   * order reads without colour. Columns sit left-to-right 1-2-3 and each prints its own number.
+   * The height comes from the page (a share of the leader's points) because CSS has no idea what
+   * a points total is.
+   */
+  .cb-podium {
+    position: relative;
+    align-items: end;
+    padding-inline: calc(4px * var(--site-space));
+    border-bottom: 2px solid color-mix(in oklab, var(--site-border) 60%, var(--site-fg));
+  }
+
+  /* A centre line under the podium: the ground the three columns are ranked against. */
+  .cb-podium::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -2px;
+    block-size: 2px;
+    background: repeating-linear-gradient(90deg, var(--site-accent) 0 18px, transparent 18px 42px);
+    opacity: 0.8;
+  }
+
+  .cb-podium-bar {
+    position: relative;
+    overflow: hidden;
+    min-height: 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(10px * var(--site-space));
+    border-radius: calc(var(--site-radius) * 1.5) calc(var(--site-radius) * 1.5) 0 0;
+    border: 1px solid color-mix(in oklab, var(--cb-ink) 70%, var(--site-fg));
+    border-bottom: none;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--cb-rail, var(--cb-route)) 34%, var(--cb-ink-2)) 0,
+      var(--cb-ink) 100%
+    );
+    color: #fff;
+  }
+
+  /* "This is you" on the ink panel needs a shape as well as a colour. */
+  .cb-podium-me {
+    box-shadow: inset 0 0 0 2px var(--site-accent);
+  }
+
+  .cb-podium-place {
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline-end: 8px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: calc(1.5rem * var(--site-type));
+    line-height: 1;
+    color: var(--site-accent);
+    opacity: 0.9;
+  }
+
+  /* The perforated tape along the top of a podium bar — a start-line bib edge. */
+  .cb-podium-bar::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: 4px;
+    background-image: radial-gradient(
+      circle at 4px 2px,
+      color-mix(in oklab, var(--site-accent) 70%, transparent) 1.2px,
+      transparent 1.4px
+    );
+    background-size: 9px 4px;
+    opacity: 0.7;
+  }
+
+  /* --- Moving surfaces ---------------------------------------------------- */
+
+  /* A meter is a pace: the fill carries slow diagonal stripes so "growing" is legible
+     even where the absolute width barely changed since last ride. */
+  .cb-meter-fill {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cb-meter-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.5) 0 6px,
+      transparent 6px 14px
+    );
+    background-size: 200% 100%;
+    animation: cb-tape calc(2600ms * var(--site-motion)) linear infinite;
+    opacity: 0.5;
+  }
+
+  @keyframes cb-tape {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: -28px 0;
+    }
+  }
+
+  /* Live-now dots get a slower, wider ping than the generic pulse: it means a person. */
+  .cb-breathe {
+    animation: cb-breathe calc(3200ms * var(--site-motion)) ease-in-out infinite;
+  }
+
+  @keyframes cb-breathe {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(-2px);
+      opacity: 0.82;
+    }
+  }
+
+  /* --- Chips ------------------------------------------------------------ */
+
+  .cb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6px * var(--site-space));
+    padding: calc(3px * var(--site-space)) calc(9px * var(--site-space));
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--site-surface);
+    font-size: calc(0.75rem * var(--site-type));
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .cb-chip-accent {
+    background: var(--site-accent);
+    color: var(--site-on-accent);
+    border-color: transparent;
+  }
+
+  .cb-chip-live {
+    background: color-mix(in oklab, var(--cb-live) 14%, var(--site-surface));
+    color: var(--cb-live-ink);
+    border-color: color-mix(in oklab, var(--cb-live) 40%, transparent);
+  }
+
+  .cb-chip-quiet {
+    background: transparent;
+    color: var(--site-muted);
+  }
+
+  .cb-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: currentColor;
+    flex: none;
+  }
+
+  /* The only place a pulsing animation is allowed to signal "happening now". */
+  .cb-dot-live {
+    position: relative;
+  }
+
+  .cb-dot-live::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    animation: cb-pulse calc(1800ms * var(--site-motion)) ease-out infinite;
+  }
+
+  @keyframes cb-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    70% {
+      transform: scale(3);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+
+  /* --- Data tiles ------------------------------------------------------- */
+
+  .cb-stat {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2px * var(--site-space));
+    padding: calc(12px * var(--site-space));
+    background: var(--site-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--site-radius);
+  }
+
+  .cb-stat-value {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: calc(1.5rem * var(--site-type));
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  /* --- Progress --------------------------------------------------------- */
+
+  .cb-meter {
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--site-bg) 82%, var(--site-fg));
+    overflow: hidden;
+  }
+
+  .cb-meter-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--site-accent);
+    transition: width calc(320ms * var(--site-motion)) ease;
+  }
+
+  .cb-skeleton {
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--site-bg) 86%, var(--site-fg)) 25%,
+      color-mix(in oklab, var(--site-bg) 94%, var(--site-fg)) 50%,
+      color-mix(in oklab, var(--site-bg) 86%, var(--site-fg)) 75%
+    );
+    background-size: 200% 100%;
+    animation: cb-shimmer calc(1400ms * var(--site-motion)) linear infinite;
+    border-radius: var(--site-radius);
+  }
+
+  @keyframes cb-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  /* --- App frame -------------------------------------------------------- */
+
+  .cb-shell {
+    padding-block-start: env(safe-area-inset-top, 0px);
+  }
+
+  /*
+   * The mobile bar.
+   *
+   * It used to inherit `display: block`, and each `.cb-navbtn` is a block-level flex
+   * container — so the five destinations stacked as a vertical menu down the side of a
+   * phone instead of sitting in one row under the thumb. One column per item, in that
+   * order, is the whole fix: `grid-auto-flow: column` sizes N items to N equal cells and
+   * does not need updating when the list changes. Ink ground, because the bar has to read
+   * as a control surface rather than as more page content.
+   */
+  .cb-bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 40;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: calc(2px * var(--site-space));
+    padding: calc(4px * var(--site-space)) calc(6px * var(--site-space));
+    padding-bottom: calc(4px * var(--site-space) + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in oklab, var(--cb-ink) 96%, transparent);
+    backdrop-filter: blur(14px) saturate(1.15);
+    border-top: 1px solid color-mix(in oklab, var(--site-accent) 22%, var(--cb-ink-2));
+    box-shadow: 0 -8px 26px rgba(9, 12, 14, 0.22);
+  }
+
+  /* Icon over label is correct *inside* a bar cell; the vertical stacking bug was the
+     container, not this direction. Touch targets stay >= 44px at any spacing multiplier. */
+  .cb-navbtn {
+    position: relative;
+    min-height: 52px;
+    min-width: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(3px * var(--site-space));
+    padding-block: calc(4px * var(--site-space));
+    border-radius: calc(var(--site-radius) + 2px);
+    color: var(--cb-chalk);
+    font-size: calc(0.6875rem * var(--site-type));
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    transition: color calc(140ms * var(--site-motion)) ease,
+      background-color calc(140ms * var(--site-motion)) ease;
+  }
+
+  .cb-navbtn:hover {
+    color: #fff;
+    background: color-mix(in oklab, var(--site-bg) 9%, transparent);
+  }
+
+  /* Current section is told by shape and weight as well as colour: a start-line flag
+     above the cell, a raised pill, and a bolder label. */
+  .cb-navbtn[aria-current="page"] {
+    color: #fff;
+    font-weight: 700;
+    background: color-mix(in oklab, var(--site-accent) 14%, var(--cb-ink-2));
+  }
+
+  .cb-navbtn-flag {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(3px * var(--site-space));
+    inline-size: 20px;
+    block-size: 3px;
+    margin-inline: auto;
+    border-radius: 999px;
+    background: transparent;
+    transition: background-color calc(160ms * var(--site-motion)) ease,
+      inline-size calc(160ms * var(--site-motion)) ease;
+  }
+
+  .cb-navbtn[aria-current="page"] .cb-navbtn-flag {
+    background: var(--site-accent);
+    inline-size: 26px;
+  }
+
+  /* Desktop rail: the active row grows a 3px lime stripe from the inset shadow, which
+     costs no layout, so labels never shift as you move through the app. */
+  .cb-side {
+    transition: color calc(140ms * var(--site-motion)) ease,
+      background-color calc(140ms * var(--site-motion)) ease,
+      box-shadow calc(140ms * var(--site-motion)) ease;
+  }
+
+  .cb-side-active {
+    box-shadow: inset 3px 0 0 var(--site-accent), var(--cb-elev-1);
+  }
+
+  .cb-hit {
+    min-height: 44px;
+  }
+
+  /* --- Map -------------------------------------------------------------- */
+
+  .cb-map {
+    position: relative;
+    background: color-mix(in oklab, var(--site-bg) 80%, var(--cb-route) 6%);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--site-radius) * 1.5);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .cb-map-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: calc(8px * var(--site-space));
+    text-align: center;
+    padding: calc(16px * var(--site-space));
+    background: repeating-linear-gradient(
+      45deg,
+      color-mix(in oklab, var(--site-bg) 88%, var(--site-fg)) 0 10px,
+      var(--site-bg) 10px 20px
+    );
+    z-index: 500;
+  }
+
+  .cb-avatar {
+    display: grid;
+    place-content: center;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: calc(0.8125rem * var(--site-type));
+    color: var(--site-on-accent);
+    background: var(--cb-route);
+    flex: none;
+    user-select: none;
+  }
+
+  .cb-scrim {
+    background: var(--cb-scrim);
+    color: #fff;
+  }
+
+  /* --- Navigation chrome ------------------------------------------------ */
+
+  /* Visible only to the keyboard: the first thing a tab user should reach. */
+  .cb-skip {
+    position: absolute;
+    inset-inline-start: 12px;
+    inset-block-start: -60px;
+    z-index: 100;
+    padding: 10px 14px;
+    border-radius: var(--site-radius);
+    background: var(--site-accent);
+    color: var(--site-on-accent);
+    font-weight: 700;
+    transition: inset-block-start calc(120ms * var(--site-motion)) ease;
+  }
+
+  .cb-skip:focus {
+    inset-block-start: 12px;
+  }
+
+  .cb-side {
+    display: flex;
+    align-items: center;
+    gap: calc(10px * var(--site-space));
+    min-height: 44px;
+    padding-inline: calc(12px * var(--site-space));
+    border-radius: var(--site-radius);
+    font-size: calc(0.9375rem * var(--site-type));
+    font-weight: 600;
+    color: var(--site-muted);
+  }
+
+  .cb-side:hover {
+    color: var(--site-fg);
+    background: color-mix(in oklab, var(--site-fg) 5%, transparent);
+  }
+
+  .cb-side-active {
+    color: var(--site-fg);
+    background: var(--site-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--cb-elev-1);
+  }
+
+  /* --- Status banners --------------------------------------------------- */
+
+  /* A banner states a fact about the data on screen, never a decoration. */
+  .cb-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(8px * var(--site-space));
+    padding: calc(10px * var(--site-space)) calc(16px * var(--site-space));
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+
+  /*
+   * Each banner carries its own colour and a 3px rail of the same hue, so the note reads as a road
+   * marking rather than a tinted rectangle. Warn uses the amber `--cb-warn` — a caution is not the
+   * live signal, and reusing `--cb-live` here would train people to look for riders where there are none.
+   */
+  .cb-banner-info {
+    background: color-mix(in oklab, var(--cb-route) 12%, var(--site-surface));
+    color: color-mix(in oklab, var(--cb-route) 70%, var(--site-fg));
+    box-shadow: inset 3px 0 0 color-mix(in oklab, var(--cb-route) 75%, transparent);
+  }
+
+  .cb-banner-warn {
+    background: color-mix(in oklab, var(--cb-warn) 14%, var(--site-surface));
+    color: color-mix(in oklab, var(--cb-warn) 78%, var(--site-fg));
+    box-shadow: inset 3px 0 0 var(--cb-warn);
+  }
+
+  .cb-banner-danger {
+    background: color-mix(in oklab, var(--cb-danger) 12%, var(--site-surface));
+    color: color-mix(in oklab, var(--cb-danger) 72%, var(--site-fg));
+    box-shadow: inset 3px 0 0 color-mix(in oklab, var(--cb-danger) 80%, transparent);
+  }
+
+  /* --- Map paint -------------------------------------------------------- */
+
+  .cb-marker-live {
+    background: var(--cb-live);
+  }
+
+  .cb-marker-self {
+    background: var(--cb-route);
+    border-color: var(--site-surface);
+  }
+
+  .cb-marker-stale {
+    background: color-mix(in oklab, var(--site-muted) 70%, var(--site-fg));
+    border-style: dashed;
+  }
+
+  .cb-marker[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    inset-block-start: -26px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--site-fg);
+    color: var(--site-bg);
+    font-size: 11px;
+    font-family: var(--site-font);
+  }
+
+  .cb-route-line {
+    stroke: var(--cb-route);
+    stroke-opacity: 0.9;
+    fill: none;
+  }
+
+  .cb-accuracy-ring {
+    stroke: var(--cb-route);
+    fill: var(--cb-route);
+    fill-opacity: 0.1;
+  }
+
+  /* --- Form controls ---------------------------------------------------- */
+
+  /*
+   * Native selects on purpose: a phone's own picker is the control a rider can
+   * work with gloves, and it needs no focus-management code of our own.
+   */
+  .cb-select-wrap {
+    position: relative;
+    display: block;
+  }
+
+  .cb-select {
+    width: 100%;
+    min-height: 44px;
+    padding-inline: calc(12px * var(--site-space)) calc(38px * var(--site-space));
+    border: 1px solid var(--input);
+    border-radius: var(--site-radius);
+    background: var(--site-surface);
+    color: var(--site-fg);
+    font-size: calc(1rem * var(--site-type));
+    font-weight: 500;
+    appearance: none;
+  }
+
+  .cb-select-chevron {
+    position: absolute;
+    inset-inline-end: 12px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--site-muted);
+  }
+
+  /* --- Segmented filter ------------------------------------------------- */
+
+  .cb-seg {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--site-bg) 88%, var(--site-fg));
+    scrollbar-width: none;
+  }
+
+  .cb-seg::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cb-seg-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-inline: calc(14px * var(--site-space));
+    border-radius: 999px;
+    font-size: calc(0.8125rem * var(--site-type));
+    font-weight: 600;
+    color: var(--site-muted);
+    white-space: nowrap;
+    transition: background calc(140ms * var(--site-motion)) ease,
+      color calc(140ms * var(--site-motion)) ease;
+  }
+
+  .cb-seg-item:hover {
+    color: var(--site-fg);
+  }
+
+  .cb-seg-active {
+    background: var(--site-surface);
+    color: var(--site-fg);
+    box-shadow: var(--cb-elev-1);
+  }
+
+  /* Filter rows that must keep every choice visible on a 360px phone. The pills
+     still scroll when the type scale is raised, so this is a fit aid, not a
+     replacement for the scroller above. */
+  .cb-seg-tight .cb-seg-item {
+    padding-inline: calc(11px * var(--site-space));
+  }
+
+  /* --- Rows, bubbles, tables -------------------------------------------- */
+
+  .cb-row {
+    display: flex;
+    align-items: center;
+    gap: calc(10px * var(--site-space));
+    min-height: 54px;
+    padding: calc(8px * var(--site-space)) calc(12px * var(--site-space));
+    border-radius: var(--site-radius);
+    text-align: start;
+    width: 100%;
+  }
+
+  .cb-row:hover {
+    background: color-mix(in oklab, var(--site-fg) 4%, transparent);
+  }
+
+  .cb-bubble {
+    max-width: 68ch;
+    padding: calc(8px * var(--site-space)) calc(12px * var(--site-space));
+    border: 1px solid var(--border);
+    border-radius: calc(var(--site-radius) * 1.5);
+    background: var(--site-surface);
+  }
+
+  .cb-bubble-me {
+    background: color-mix(in oklab, var(--site-accent) 24%, var(--site-surface));
+    border-color: color-mix(in oklab, var(--site-accent) 45%, transparent);
+  }
+
+  .cb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: calc(0.9375rem * var(--site-type));
+  }
+
+  .cb-table th {
+    padding: calc(6px * var(--site-space)) calc(8px * var(--site-space));
+    font-size: calc(0.6875rem * var(--site-type));
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--site-muted);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .cb-table td {
+    padding: calc(10px * var(--site-space)) calc(8px * var(--site-space));
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .cb-table-me td {
+    background: color-mix(in oklab, var(--site-accent) 16%, var(--site-surface));
+  }
+
+  /* --- Page furniture --------------------------------------------------- */
+
+  .cb-fab {
+    position: fixed;
+    inset-inline-end: calc(16px * var(--site-space));
+    inset-block-end: calc(80px + env(safe-area-inset-bottom, 0px));
+    z-index: 25;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding-inline: 22px;
+    border-radius: 999px;
+    background: var(--site-accent);
+    color: var(--site-on-accent);
+    font-weight: 700;
+    box-shadow: var(--cb-elev-2);
+  }
+
+  /* The RSVP / share bar stays where a thumb already is while the page scrolls. */
+  .cb-actionbar {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(8px * var(--site-space));
+    margin-block-start: calc(14px * var(--site-space));
+    padding: calc(10px * var(--site-space)) 0
+      calc(10px * var(--site-space) + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border);
+    background: color-mix(in oklab, var(--site-bg) 94%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .cb-kv {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: calc(12px * var(--site-space));
+    padding-block: calc(8px * var(--site-space));
+    border-bottom: 1px dashed color-mix(in oklab, var(--site-border) 70%, transparent);
+  }
+
+  .cb-link {
+    font-weight: 600;
+    color: var(--site-fg);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, var(--site-accent) 75%, transparent);
+  }
+}
+
+/* Leaflet is imported by the map component; keep its panes below app chrome. */
+.leaflet-container {
+  font-family: var(--site-font);
+  background: color-mix(in oklab, var(--site-bg) 80%, var(--cb-route) 6%);
+}
+
+/* Leaflet ships 30px zoom arrows; this map is operated on a phone at the side of
+   a road, so the two controls that matter get the same 44px floor as the rest.
+   Both selectors are needed: leaflet.css is bundled after this file and its
+   `.leaflet-touch .leaflet-bar a` rule is two classes deep, so a single-class
+   override would lose the cascade and silently do nothing on touch devices. */
+.leaflet-container .leaflet-control-zoom a,
+.leaflet-container.leaflet-touch .leaflet-bar a {
+  color: var(--site-fg);
+  background: var(--site-surface);
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 20px;
+}
+
+/* Leaflet's own hover is a near-white #f4f4f4, which flashes against this theme. */
+.leaflet-container .leaflet-bar a:hover,
+.leaflet-container .leaflet-bar a:focus {
+  background: color-mix(in oklab, var(--site-accent) 30%, var(--site-surface));
+}
+
+.cb-marker {
+  display: grid;
+  place-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2px solid var(--site-surface);
+  box-shadow: var(--cb-elev-2);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+.cb-marker-live {
+  border-color: var(--cb-live);
+}
+
+/* The meet point is a plan, not a signal: ink + accent ring, deliberately not
+   the live orange used for people who are moving right now. */
+.cb-marker-meeting {
+  width: 26px;
+  height: 26px;
+  background: var(--site-fg);
+  border: 2px solid var(--site-accent);
+  color: var(--site-accent);
+}
+
+/* Utility used by the visual-only skip link target. */
+.cb-sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  overflow: visible;
+}
+
+/* ---------------------------------------------------------------------------
+   Controls on an ink panel — deliberately outside @layer components.
+   shadcn's Button variants emit `bg-background` / `border` as Tailwind
+   utilities, and the utilities layer always beats the components layer no
+   matter the specificity. A secondary button on a start-line band therefore
+   has to win unlayered, or variant="outline" would paint the white type this
+   rule sets onto a white ground.
+   --------------------------------------------------------------------------- */
+
+.cb-ghost-btn {
+  border: 1px solid color-mix(in oklab, var(--site-border) 100%, transparent);
+  background: color-mix(in oklab, var(--site-fg) 4%, transparent);
+  color: var(--site-fg);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.cb-hero .cb-ghost-btn {
+  border-color: color-mix(in oklab, #fff 34%, transparent);
+  background: color-mix(in oklab, #fff 8%, transparent);
+  color: #fff;
+}
+
+.cb-hero .cb-ghost-btn:hover {
+  border-color: color-mix(in oklab, #fff 62%, transparent);
+  background: color-mix(in oklab, #fff 16%, transparent);
+}
+
+.cb-hero .cb-ghost-btn:active {
+  transform: translateY(1px) scale(0.99);
+}

@@ -1,0 +1,140 @@
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-ink-base: #12171A;
+  --primitive-color-ink-night-base: #0D1113;
+  --primitive-color-ink-night-surface-base: #161C20;
+  --primitive-color-ink-night-fg-base: #E8EDE9;
+  --primitive-color-lime-base: #CBF546;
+  --primitive-color-lime-ring-base: #6C8F1A;
+  --primitive-color-paper-base: #EEF1EC;
+  --primitive-color-surface-base: #FFFFFF;
+  --primitive-color-stone-base: #E4E9E2;
+  --primitive-color-hairline-base: #D3DACF;
+  --primitive-color-hairline-strong-base: #C3CCBE;
+  --primitive-color-hairline-night-base: #293238;
+  --primitive-color-secondary-text-base: #5B6771;
+  --primitive-color-secondary-text-night-base: #94A2AC;
+  --primitive-color-route-base: #1668D6;
+  --primitive-color-route-night: #5AA9FF;
+  --primitive-color-live-base: #FF5A1F;
+  --primitive-color-live-night: #FF7A45;
+  --primitive-color-live-ink-base: #B8390A;
+  --primitive-color-live-ink-night: #FF9B6F;
+  --primitive-color-safe-base: #0F7A47;
+  --primitive-color-safe-night: #4ADE80;
+  --primitive-color-warn-base: #8A5A00;
+  --primitive-color-warn-night: #F5C451;
+  --primitive-color-panel-ink-base: #12171A;
+  --primitive-color-panel-ink-night: #10181C;
+  --primitive-color-panel-ink-far-base: #1A2226;
+  --primitive-color-panel-ink-far-night: #17232B;
+  --primitive-color-chalk-base: #C8D3D6;
+  --primitive-color-chalk-night: #C8D3D6;
+  --primitive-color-danger-base: #B0281F;
+  --primitive-color-danger-night: #FF6B60;
+  --primitive-color-sport-cycling-base: #1668D6;
+  --primitive-color-sport-cycling-night: #5AA9FF;
+  --primitive-color-sport-running-base: #7A3FF2;
+  --primitive-color-sport-running-night: #A97BFF;
+  --primitive-color-sport-other-base: #0F7B7B;
+  --primitive-color-sport-other-night: #4FD1C5;
+  --primitive-font-display: Space Grotesk;
+  --primitive-font-text: Space Grotesk;
+  --primitive-font-numeric: ui-monospace;
+  --primitive-size-display: 1.75rem;
+  --primitive-size-label: 0.6875rem;
+  --primitive-size-body: 1rem;
+  --primitive-duration-base: 150ms;
+  --primitive-duration-meter: 320ms;
+  --primitive-duration-pulse: 1800ms;
+  --primitive-duration-shimmer: 1400ms;
+  --primitive-duration-tape: 2600ms;
+  --primitive-duration-breathe: 3200ms;
+  --primitive-duration-page-block: 520ms;
+  --primitive-duration-count-up: 1100ms;
+  --primitive-duration-bar-rise: 900ms;
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-ground: #EEF1EC;
+  --color-ink: #12171A;
+  --color-panel: #FFFFFF;
+  --color-action: #CBF546;
+  --color-on-action: #12171A;
+  --color-secondary-text: #5B6771;
+  --color-hairline: #D3DACF;
+  --color-focus-ring: #6C8F1A;
+  --color-route: #1668D6;
+  --color-live: #FF5A1F;
+  --color-live-text: #B8390A;
+  --color-confirmed: #0F7A47;
+  --color-advisory: #8A5A00;
+  --color-refused: #B0281F;
+  --color-start-line: #12171A;
+  --color-start-line-far: #1A2226;
+  --color-chalk: #C8D3D6;
+  --color-sport-cycling: #1668D6;
+  --color-sport-running: #7A3FF2;
+  --color-sport-other: #0F7B7B;
+  --color-scrim: rgba(9, 12, 14, 0.58);
+  --colorNight-ground: #0D1113;
+  --colorNight-ink: #E8EDE9;
+  --colorNight-panel: #161C20;
+  --colorNight-on-action: #0D1113;
+  --colorNight-secondary-text: #94A2AC;
+  --colorNight-hairline: #293238;
+  --colorNight-route: #5AA9FF;
+  --colorNight-live: #FF7A45;
+  --colorNight-live-text: #FF9B6F;
+  --colorNight-confirmed: #4ADE80;
+  --colorNight-advisory: #F5C451;
+  --colorNight-refused: #FF6B60;
+  --colorNight-start-line: #10181C;
+  --colorNight-start-line-far: #17232B;
+  --colorNight-chalk: #C8D3D6;
+  --font-heading: Space Grotesk;
+  --font-body: Space Grotesk;
+  --font-numeric: ui-monospace;
+}
+
+/* === COMPONENTS === */
+:root {
+  --control-min-hit: 44px;
+  --control-radius: 8px;
+  --control-transition: 150ms;
+  --control-bg: #CBF546;
+  --control-fg: #12171A;
+  --card-bg: #FFFFFF;
+  --card-border: #D3DACF;
+  --card-shadow-rest: 0 1px 2px rgba(9, 12, 14, 0.06), 0 1px 1px rgba(9, 12, 14, 0.04);
+  --card-shadow-raised: 0 4px 14px rgba(9, 12, 14, 0.1), 0 1px 3px rgba(9, 12, 14, 0.06);
+  --card-shadow-overlay: 0 12px 34px rgba(9, 12, 14, 0.18);
+  --chip-gap: 6px;
+  --chip-pad-block: 3px;
+  --chip-pad-inline: 9px;
+  --chip-font-size: 0.75rem;
+  --chip-line-height: 1.4;
+  --type-heading-tracking: -0.02em;
+  --type-display-tracking: -0.035em;
+  --type-display-line-height: 1.05;
+  --type-display-weight: 700;
+  --type-label-tracking: 0.1em;
+  --type-label-weight: 600;
+  --type-numeric-tracking: -0.01em;
+  --motion-meter: 320ms;
+  --motion-pulse: 1800ms;
+  --motion-shimmer: 1400ms;
+  --motion-scale-var: var(--site-motion);
+  --scale-space: 1;
+  --scale-type: 1;
+  --scale-motion: 1;
+  --chrome-nav-height: 64px;
+  --chrome-rail-width: 3px;
+  --cadence-report: 20s;
+  --cadence-report-min-gap: 12s;
+  --cadence-stale: server window;
+}
