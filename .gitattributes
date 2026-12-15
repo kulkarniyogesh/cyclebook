@@ -1,0 +1,40 @@
+# Line endings.
+#
+# Every text file in this repository is authored with LF, and the check suites in `dev/` read those
+# files as plain text and compare them against generated ones — `dev/blob-check.mjs` parses
+# `functions/routes.mjs` for its column lists, `dev/netlify-check.mjs` compares `netlify/schema.mjs`
+# against what the generator renders. So the checkout has to be LF too: on Windows `core.autocrlf`
+# defaults to `true`, which would hand a fresh clone CRLF source and turn the next edit into a
+# whole-file diff. `eol=lf` pins that regardless of whose git config says what.
+* text=auto eol=lf
+
+# Binaries, stated rather than left to the NUL-byte guess: line-ending conversion on any of these
+# does not reformat the file, it corrupts it. An icon that renders in the repo and not on a phone is
+# the usual way this shows up.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.mp3 binary
+*.m4a binary
+*.aac binary
+*.ogg binary
+*.wav binary
+*.mp4 binary
+*.webm binary
+*.glb binary
+*.pdf binary
+*.zip binary
+
+# Text with a extension that a blunt `binary` rule would catch by association, and generated files
+# that are worth reviewing as text but not worth arguing about in a diff.
+*.svg text
+*.gpx text
+package-lock.json -diff
